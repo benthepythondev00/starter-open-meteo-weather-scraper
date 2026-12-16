@@ -1,0 +1,36 @@
+# Weather Scraper Starter (Open-Meteo)
+
+> Zero-dependency Python and Node.js CLI starter for the Weather Scraper (Open-Meteo) Apify Actor. Fetches current conditions and a 1 to 16 day forecast for any city or lat,lon pair and returns one JSON row per location with temperature, feels-like, humidity, precipitation, wind, UV index, sunrise and sunset.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/open-meteo-weather-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~open-meteo-weather-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price: Free $0.0015 per result ($1.50 per 1,000 results); Bronze $0.00135 ($1.35); Silver $0.001275 ($1.275); Gold $0.0012 ($1.20); Platinum $0.001125 ($1.125); Diamond $0.00105 ($1.05); Actor Start $0.00005 on Free
+- Limits: forecastDays 1-16 (Actor default 7); locations accepts city names or lat,lon pairs; starter accepts up to 200 locations
+- Source: public Open-Meteo API, no key; free API is non-commercial only, commercial use needs an Open-Meteo subscription
+- Derived fields: days_returned, forecast_max, forecast_min, wet_days, uv_index_peak, and daily[].temp_range
+
+## Files
+
+- python/fetch_open_meteo.py: Python 3.9+ CLI, zero dependencies
+- node/fetch_open_meteo.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: two real rows from public run QUCtKtuIaFRiZYvBc on 2026-11-30
+- skills/open-meteo-weather-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- tests/test_starter.py: unit tests
+
+## Example input
+
+{"locations":["Berlin","London"],"forecastDays":3,"temperatureUnit":"celsius","windSpeedUnit":"kmh"}
+
+## Output fields
+
+location, country, region, latitude, longitude, elevation, timezone, temperature_unit, current (time, temperature, apparent_temperature, humidity, precipitation, weather_code, weather, wind_speed, wind_direction, is_day), daily (date, weather_code, weather, temp_max, temp_min, apparent_max, precipitation_sum, precipitation_probability_max, wind_speed_max, uv_index_max, sunrise, sunset, temp_range), query
+
+The starter adds days_returned, forecast_max, forecast_min, wet_days and uv_index_peak. Unknown cities are skipped; an empty run returns one row with status no_results.
+
+## Example command
+
+python3 python/fetch_open_meteo.py --location Berlin --location London --forecast-days 3 --csv weather.csv

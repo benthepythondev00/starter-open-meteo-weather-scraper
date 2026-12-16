@@ -1,0 +1,6 @@
+{
+  "locations": ["Berlin", "London"],
+  "forecastDays": 3,
+  "temperatureUnit": "celsius",
+  "windSpeedUnit": "kmh"
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Weather Scraper (Open-Meteo) Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "locations": {
+      "title": "Locations",
+      "type": "array",
+      "description": "City names (e.g. 'Berlin') or 'lat,lon' pairs.",
+      "editor": "stringList",
+      "prefill": [
+        "Berlin",
+        "London"
+      ],
+      "default": [
+        "Berlin",
+        "London"
+      ]
+    },
+    "forecastDays": {
+      "title": "Forecast days",
+      "type": "integer",
+      "description": "Number of forecast days (1-16).",
+      "default": 7,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 16,
+      "editor": "number"
+    },
+    "temperatureUnit": {
+      "title": "Temperature unit",
+      "type": "string",
+      "description": "Temperature unit for the forecast.",
+      "editor": "select",
+      "enum": [
+        "celsius",
+        "fahrenheit"
+      ],
+      "enumTitles": [
+        "Celsius",
+        "Fahrenheit"
+      ],
+      "default": "celsius",
+      "prefill": "celsius"
+    },
+    "windSpeedUnit": {
+      "title": "Wind speed unit",
+      "type": "string",
+      "description": "Wind speed unit for the forecast.",
+      "editor": "select",
+      "enum": [
+        "kmh",
+        "mph",
+        "ms",
+        "kn"
+      ],
+      "enumTitles": [
+        "km/h",
+        "mph",
+        "m/s",
+        "knots"
+      ],
+      "default": "kmh",
+      "prefill": "kmh"
+    }
+  },
+  "required": []
+}

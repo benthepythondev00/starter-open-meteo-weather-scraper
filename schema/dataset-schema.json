@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "location",
+          "latitude",
+          "longitude",
+          "timezone"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "latitude": {
+            "label": "Latitude",
+            "format": "number"
+          },
+          "longitude": {
+            "label": "Longitude",
+            "format": "number"
+          },
+          "timezone": {
+            "label": "Timezone",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
